@@ -1,0 +1,495 @@
+/* RESET GENERAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root { /* NUEVO: variables de color */
+  --color-acento: #00d9ff;
+  --color-secundario: #8a2be2;
+  --color-fondo: #0a0a0a;
+}
+
+body {
+  background: var(--color-fondo);
+  color: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* HEADER */
+header {
+  background: rgba(15,15,15,0.95);
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.8);
+  backdrop-filter: blur(6px);
+}
+
+header h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 2px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(90deg, #00d9ff, #8a2be2, #00d9ff);
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientText 5s infinite linear, neon-header 1.5s infinite alternate;
+  text-shadow: 0 0 10px #8a2be2, 0 0 20px #00d9ff;
+}
+
+/* Animación parpadeante neón */
+@keyframes neon-header {
+  0%, 100% { text-shadow: 0 0 8px #8a2be2, 0 0 15px #00d9ff; }
+  50% { text-shadow: 0 0 20px #8a2be2, 0 0 35px #00d9ff; }
+}
+
+.logo-container img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--color-secundario);
+  animation: pulseLogo 3s infinite;
+}
+@keyframes pulseLogo {
+  0%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+  100%{transform:scale(1);}
+}
+
+/* NAVEGACIÓN */
+nav {
+  position: relative;
+}
+.menu-toggle {
+  display: none;
+  font-size: 1.8rem;
+  background: none;
+  border: none;
+  color: var(--color-acento);
+  cursor: pointer;
+}
+#nav-links { /* CAMBIO: era .nav-links → ahora #nav-links */
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+#nav-links li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: bold;
+  transition: 0.3s;
+}
+#nav-links li a:hover,
+#nav-links li a.active {
+  color: var(--color-secundario);
+}
+
+/* SECCIONES */
+main, section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+main.visible, section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+section h2, main h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  background: linear-gradient(90deg, var(--color-acento), var(--color-secundario));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 12px rgba(0,217,255,0.5);
+}
+
+section p, main p {
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+  font-size: 1.1rem;
+}
+
+main img, section img {
+  width: 200px;
+  margin-top: 1rem;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 20px var(--color-secundario));
+}
+
+/* FOOTER */
+footer {
+  background: rgba(15,15,15,0.95);
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: #ccc; /* CAMBIO: antes #aaa → mejor contraste */
+  border-top: 1px solid #333;
+  backdrop-filter: blur(6px);
+}
+.social-links {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.social-links a {
+  font-size: 1.8rem;   /* tamaño de los íconos */
+  transition: transform 0.3s ease;
+}
+
+/* Colores oficiales */
+.social-links a .fa-tiktok { color: #000000; }
+.social-links a .fa-youtube { color: #FF0000; }
+.social-links a .fa-instagram { color: #E4405F; }
+
+/* Zoom al pasar el mouse */
+.social-links a:hover {
+  transform: scale(1.3);
+}
+
+/* Animación de brillo tipo neón */
+@keyframes neon-glow {
+  0%, 100% { text-shadow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 20px currentColor; }
+  50% { text-shadow: 0 0 15px currentColor, 0 0 30px currentColor, 0 0 50px currentColor; }
+}
+
+/* Hover con parpadeo neón */
+.social-links a:hover .fa-tiktok {
+  animation: neon-glow 1s infinite alternate;
+  color: #00f2ea; /* Azul TikTok en hover */
+}
+.social-links a:hover .fa-youtube {
+  animation: neon-glow 1s infinite alternate;
+  color: #ff0000; /* Rojo brillante */
+}
+.social-links a:hover .fa-instagram {
+  animation: neon-glow 1s infinite alternate;
+  color: #e4405f; /* Rosa intenso */
+}
+
+/* BOTONES UNIFICADOS */
+.btn-principal, .btn-secundario {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-principal {
+  background: linear-gradient(90deg, var(--color-acento), var(--color-secundario));
+  color: #fff;
+}
+.btn-secundario {
+  background: #222;
+  color: var(--color-acento);
+}
+.btn-principal:hover, .btn-secundario:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(138,43,226,0.6);
+}
+
+/* SLIDER COMPRAS */
+.compras-container {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 1rem;
+  width: 100%;
+  max-width: 1000px;
+}
+.compras-container::-webkit-scrollbar {display: none;}
+.producto {
+  flex: 0 0 auto;
+  width: 220px;
+  background: rgba(20,20,20,0.95);
+  border: 1px solid var(--color-secundario);
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+.producto:hover { transform: translateY(-5px); }
+.producto img {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  margin-bottom: 10px;
+  border-radius: 10px;
+}
+.slider-controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.slider-btn {
+  background: rgba(138,43,226,0.2);
+  border: 1px solid var(--color-acento);
+  color: var(--color-acento);
+  font-size: 1.5rem;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+.slider-btn:hover {
+  background: rgba(0,217,255,0.3);
+  transform: scale(1.1);
+}
+
+/* Botón pausa/continuar accesible */
+#toggleAutoScroll[aria-pressed="true"] {
+  background: rgba(0,217,255,0.2);
+  border-radius: 6px;
+}
+
+/* UBICACIÓN */
+.map-container {
+  width: 90%;
+  max-width: 650px;
+  height: 300px;
+  margin: auto;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* DESCARGAS */
+.descargas-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+  padding-bottom: 1rem;
+}
+.descarga-card {
+  background: rgba(20,20,20,0.85);
+  border: 1px solid rgba(138,43,226,0.25);
+  border-radius: 12px;
+  padding: 1.25rem;
+  width: 280px;
+  text-align: center;
+  transition: transform 0.35s, box-shadow 0.35s;
+}
+.descarga-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0,217,255,0.2);
+}
+
+/* VENTANA TÉCNICO */
+.tecnico-box {
+  position: fixed;
+  bottom: 100px;
+  left: 20px;
+  width: 180px;
+  background: rgba(20,20,20,0.95);
+  border: 1px solid var(--color-secundario);
+  border-radius: 12px;
+  text-align: center;
+  padding: 10px;
+  box-shadow: 0 0 18px rgba(138,43,226,0.7);
+  z-index: 200;
+}
+.tecnico-box img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 8px;
+  border: 2px solid var(--color-acento);
+  box-shadow: 0 0 12px var(--color-secundario), 0 0 22px var(--color-acento);
+}
+
+/* ACCESIBILIDAD */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 10px;
+  background: var(--color-acento);
+  color: #000;
+  padding: 8px 12px;
+  border-radius: 6px;
+  z-index: 999;
+  font-weight: bold;
+  transition: top 0.3s;
+}
+.skip-link:focus { top: 10px; }
+nav ul li a:focus {
+  outline: 2px solid rgba(0,217,255,0.9);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Respeto a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .menu-toggle { display: block; }
+  #nav-links { /* CAMBIO: antes .nav-links */
+    display: none;
+    flex-direction: column;
+    background: rgba(15,15,15,0.95);
+    position: absolute;
+    top: 100%;
+    right: 0;
+    padding: 1rem;
+    border-radius: 8px;
+  }
+  #nav-links.open { display: flex; }
+}
+
+/* BOTÓN FLOTANTE TÉCNICO */
+.tecnico-float {
+  position: fixed;
+  bottom: 80px;
+  left: 20px;
+  z-index: 999;
+}
+
+/* Botón circular verde */
+.tecnico-float button {
+  background: #25d366; /* Verde WhatsApp */
+  border: none;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: transform 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tecnico-float button:hover {
+  transform: scale(1.1);
+}
+
+.tecnico-float button img {
+  width: 32px;
+  height: 32px;
+}
+
+/* Caja con info técnico */
+.tecnico-info {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  position: absolute;
+  bottom: 70px;
+  left: 0;
+  background: rgba(20,20,20,0.95);
+  border: 1px solid #8a2be2;
+  border-radius: 12px;
+  padding: 15px;
+  width: 240px;
+  max-width: 260px;    /* límite de ancho */
+  max-height: 300px;   /* límite de alto */
+  overflow-y: auto;    /* scroll si hay mucho texto */
+  text-align: center;
+  box-shadow: 0 0 18px rgba(138,43,226,0.7);
+  transition: all 0.35s ease;
+}
+
+.tecnico-info img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+  border: 2px solid #00d9ff;
+  box-shadow: 0 0 8px #8a2be2, 0 0 14px #00d9ff;
+  flex-shrink: 0; /* evita que la imagen se deforme si hay mucho contenido */
+}
+
+/* Mostrar info cuando está activo */
+.tecnico-float.open .tecnico-info {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+}
+
+/* Scroll elegante para la ventanita del técnico */
+.tecnico-info::-webkit-scrollbar {
+  width: 6px;                /* grosor de la barra */
+}
+
+.tecnico-info::-webkit-scrollbar-track {
+  background: rgba(15, 15, 15, 0.6);  /* fondo oscuro */
+  border-radius: 10px;
+}
+
+.tecnico-info::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00d9ff, #8a2be2); /* degradado azul-morado */
+  border-radius: 10px;
+}
+
+.tecnico-info::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #8a2be2, #00d9ff);
+}
+
+/* ==========================
+   Neón animado en móvil
+   ========================== */
+@media (max-width: 768px) {
+  .social-links a .fa-tiktok,
+  .social-links a .fa-youtube,
+  .social-links a .fa-instagram {
+    animation: neon-glow 1.5s infinite alternate;
+  }
+
+  .social-links a .fa-tiktok { color: #00f2ea; }  /* Azul TikTok */
+  .social-links a .fa-youtube { color: #ff0000; } /* Rojo YouTube */
+  .social-links a .fa-instagram { color: #e4405f; } /* Rosa Instagram */
+}
+
+/* ==========================
+   Neón automático en móvil
+   ========================== */
+@media (max-width: 768px) {
+  header h1 {
+    animation: gradientText 5s infinite linear, neon-header 1.5s infinite alternate;
+    text-shadow: 0 0 10px #8a2be2, 0 0 20px #00d9ff;
+  }
+}

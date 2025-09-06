@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO -->
+<title>AgudeloTech | Reparación de celulares y computadores en Pasto, Nariño</title>
+<meta name="description" content="AgudeloTech ofrece servicio técnico en Pasto: reparación de celulares, computadores, repuestos y capacitaciones en mantenimiento y reparación de dispositivos.">
+<meta name="keywords" content="AgudeloTech, reparación celulares Pasto, técnico computadores, mantenimiento, repuestos, capacitación en reparación, Nariño Colombia">
+<meta name="author" content="AgudeloTech">
+
+<!-- Open Graph (para Facebook, WhatsApp, Instagram) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="AgudeloTech - Reparación de celulares y computadores en Pasto, Nariño">
+<meta property="og:description" content="Servicio técnico especializado en celulares y computadores. También ofrecemos repuestos y capacitaciones en mantenimiento. ¡Visítanos en el Centro, Pasto!">
+<meta property="og:url" content="https://tusitio.com">
+<meta property="og:image" content="https://tusitio.com/img/tecnico.jpg">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AgudeloTech - Reparación de celulares y computadores en Pasto, Nariño">
+<meta name="twitter:description" content="Servicio técnico especializado en celulares y computadores. También ofrecemos repuestos y capacitaciones en mantenimiento. ¡Visítanos en el Centro, Pasto!">
+<meta name="twitter:image" content="https://tusitio.com/img/tecnico.jpg">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- CSS externo -->
+<link rel="stylesheet" href="style.css">
+
+<!-- Iconos Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+  <div id="particles-js"></div>
+
+  <!-- Skip link -->
+  <a href="#inicio" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- HEADER -->
+  <header role="banner">
+    <h1>
+      <div class="logo-container">
+        <img src="https://yt3.googleusercontent.com/IjeLOLW1QEhj18fjNNxQKzPaZvXqrTeNk3o21JEHNKHRp4cWP81_giqaH24a2xqELGC79KJjyQ=s160-c-k-c0x00ffffff-no-rj" alt="Logo de AgudeloTech" width="40" height="40" loading="lazy">
+      </div>
+      AgudeloTech
+    </h1>
+    <nav role="navigation" aria-label="Menú principal">
+      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">&#9776;</button>
+      <ul id="nav-links">
+        <li><a href="#inicio" class="active">Inicio</a></li>
+        <li><a href="#capacitaciones">Capacitaciones</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#compras">Compras</a></li>
+        <li><a href="#aportes">Aportes</a></li>
+        <li><a href="#ubicacion">Ubicación</a></li>
+        <li><a href="#descargas">Descargas</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- SECCIONES -->
+  <main id="inicio" role="main">
+    <h2>Bienvenido a AgudeloTech</h2>
+    <p>En <strong>AgudeloTech</strong> ofrecemos servicio técnico especializado en la reparación de celulares y computadores. Además contamos con capacitaciones para que aprendas mantenimiento y reparación de dispositivos.</p>
+    <picture>
+      <source srcset="logo.webp" type="image/webp">
+      <img src="https://yt3.googleusercontent.com/IjeLOLW1QEhj18fjNNxQKzPaZvXqrTeNk3o21JEHNKHRp4cWP81_giqaH24a2xqELGC79KJjyQ=s160-c-k-c0x00ffffff-no-rj" alt="Logotipo de AgudeloTech" width="200" height="200" loading="lazy">
+    </picture>
+  </main>
+
+  <section id="capacitaciones">
+    <h2>Capacitaciones</h2>
+    <p>Ofrecemos programas de formación desde nivel básico hasta avanzado: reparación de hardware, instalación de software, diagnósticos y mucho más, en modalidad presencial y online.</p>
+  </section>
+
+  <section id="servicios">
+    <h2>Servicios Especializados</h2>
+    <p>Mantenimiento, reparación y software a nivel componente y microelectrónica en dispositivos móviles y de cómputo.</p>
+  </section>
+
+  <!-- COMPRAS SLIDER -->
+  <section id="compras">
+    <h2>Compras</h2>
+    <p>Encuentra repuestos, accesorios y equipos de calidad al mejor precio en nuestra tienda.</p>
+    <div class="compras-container" id="comprasSlider">
+      <!-- Ejemplo de producto -->
+      <div class="producto">
+        <img src="producto1.jpg" alt="Repuesto de celular" loading="lazy">
+        <h3>Pantalla Samsung A10</h3>
+        <p>$120.000 COP</p>
+        <a href="#" class="btn-principal">Comprar</a>
+      </div>
+      <!-- Añadir más productos aquí -->
+    </div>
+    <div class="slider-controls">
+      <button class="slider-btn" onclick="scrollCompras(-1)" aria-label="Ver productos anteriores">◀</button>
+      <button class="slider-btn" onclick="scrollCompras(1)" aria-label="Ver más productos">▶</button>
+      <button id="toggleAutoScroll" class="btn-secundario" aria-pressed="true">⏸ Pausar</button>
+    </div>
+  </section>
+
+  <section id="aportes">
+    <h2>Aportes y Soluciones</h2>
+    <p>En <strong>AgudeloTech</strong> buscamos brindar soluciones innovadoras y aportar conocimiento para el crecimiento tecnológico de nuestra comunidad.</p>
+  </section>
+
+  <!-- UBICACIÓN -->
+  <section id="ubicacion">
+    <h2>Ubicación</h2>
+    <p>Encuéntranos en Pasto, Nariño - Colombia.</p>
+    <div class="map-container">
+      <div class="map-container">
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127638.2356749976!2d-77.3234769!3d1.2137699!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e2ed486da0ebc17%3A0x401df8a0d97c7a0!2sPasto%2C%20Nari%C3%B1o!5e0!3m2!1ses!2sco!4v1694022012345!5m2!1ses!2sco" 
+    width="100%" 
+    height="100%" 
+    style="border:0;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade"
+    title="Mapa de ubicación de AgudeloTech">
+  </iframe>
+</div>
+
+  </section>
+
+  <!-- DESCARGAS -->
+  <section id="descargas">
+    <div id="descargas-bg"></div>
+    <h2>Centro de Descargas</h2>
+    <p>En <strong>AgudeloTech</strong> ponemos a tu disposición manuales, guías y software.</p>
+    <div class="descargas-container">
+      <!-- Ejemplo de tarjeta -->
+      <div class="descarga-card">
+        <h3>Manual de reparación</h3>
+        <p>PDF con guías prácticas.</p>
+        <a href="manual.pdf" class="btn-principal" download>Descargar</a>
+      </div>
+      <!-- Añadir más tarjetas aquí -->
+    </div>
+  </section>
+
+  <footer>
+  <p>© 2025 AgudeloTech - Todos los derechos reservados | Contacto: 
+    <a href="mailto:soporte@agudelotech.com">soporte@agudelotech.com</a>
+  </p>
+  <p>📍 Ubicación: Pasto, Nariño - Colombia</p>
+  
+  <div class="social-links">
+    <a href="https://www.tiktok.com/@agudelotech" target="_blank"><i class="fab fa-tiktok"></i></a>
+    <a href="https://www.youtube.com/@AgudeloTech" target="_blank"><i class="fab fa-youtube"></i></a>
+    <a href="https://www.instagram.com/agudelotech/" target="_blank"><i class="fab fa-instagram"></i></a>
+  </div>
+</footer>
+
+<!-- BOTÓN FLOTANTE TÉCNICO -->
+<div class="tecnico-float">
+  <!-- Botón con logo WhatsApp -->
+  <button id="tecnicoToggle" aria-label="Abrir contacto técnico">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
+  </button>
+
+  <!-- Caja desplegable con info -->
+  <div class="tecnico-info">
+    <img src="tecnico.JPG" alt="Foto Técnico Cesar Agudelo">
+    <h3>Cesar Agudelo</h3>
+    <p>Especialista en reparación de celulares y computadores</p>
+    <p><strong>Horario:</strong> Lunes a Sábado - 9am a 6pm</p>
+    <a href="https://wa.me/573186500044?text=Hola%20quiero%20más%20información" target="_blank" class="btn-principal">💬 WhatsApp</a>
+  </div>
+</div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles-slim@2/tsparticles.slim.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
